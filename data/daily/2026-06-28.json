@@ -1,0 +1,145 @@
+{
+  "contractVersion": "1.0.0",
+  "queryDate": "2026-06-28",
+  "generatedAt": "2026-06-28T15:26:32-06:00",
+  "topic": "Noticias recientes de inteligencia artificial",
+  "query": "Busca 5 noticias recientes de inteligencia artificial y devuelvelas como senales de AI Radar",
+  "locale": "es-MX",
+  "signals": [
+    {
+      "id": "openai-gpt-56-revision-eeuu",
+      "title": "OpenAI limita el lanzamiento de GPT-5.6 por revision del gobierno de EE. UU.",
+      "summary": "OpenAI inicio un acceso limitado a GPT-5.6 para socios seleccionados tras conversaciones con agencias estadounidenses.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/technology/2026/jun/26/openai-ai-model-release-trump-us-sam-altman-gpt-anthropic-mythos",
+        "type": "media",
+        "publishedAt": "2026-06-26"
+      },
+      "evidence": {
+        "claim": "El lanzamiento inicial de GPT-5.6 queda limitado mientras autoridades de EE. UU. revisan riesgos de seguridad nacional.",
+        "confidence": "medium",
+        "checkedAt": "2026-06-28T15:26:32-06:00",
+        "notes": "Senal basada en cobertura periodistica; requiere confirmacion con anuncio oficial de OpenAI o reguladores."
+      },
+      "impact": {
+        "level": "high",
+        "area": "modelos frontera y regulacion",
+        "why": "La disponibilidad de modelos frontera podria depender cada vez mas de revisiones gubernamentales y restricciones de acceso."
+      },
+      "action": {
+        "recommendation": "Monitorear disponibilidad de API, restricciones por pais, cambios de precio y efectos sobre productos que dependan de OpenAI.",
+        "nextReviewDate": "2026-07-05"
+      },
+      "status": "tracking"
+    },
+    {
+      "id": "five-eyes-advierte-ciberataques-ia",
+      "title": "Five Eyes advierte que modelos de IA podrian transformar ciberataques en meses",
+      "summary": "La alianza de inteligencia Five Eyes alerto sobre el uso cercano de IA para ataques ciberneticos mas sofisticados.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/technology/2026/jun/22/anthropic-claude-fable-ai-model-artificial-intelligence-national-security",
+        "type": "media",
+        "publishedAt": "2026-06-22"
+      },
+      "evidence": {
+        "claim": "Agencias de EE. UU., Reino Unido, Canada, Australia y Nueva Zelanda publicaron una advertencia conjunta sobre IA y ciberseguridad.",
+        "confidence": "medium",
+        "checkedAt": "2026-06-28T15:26:32-06:00",
+        "notes": "Senal de alto impacto basada en medio reconocido; conviene localizar el comunicado oficial para trazabilidad primaria."
+      },
+      "impact": {
+        "level": "critical",
+        "area": "ciberseguridad",
+        "why": "El riesgo de agentes y modelos aplicados a ataque y defensa pasa de preocupacion teorica a prioridad operativa."
+      },
+      "action": {
+        "recommendation": "Priorizar red teaming, politicas de uso, monitoreo de agentes con capacidades de codigo y evaluacion de herramientas defensivas.",
+        "nextReviewDate": "2026-07-01"
+      },
+      "status": "act"
+    },
+    {
+      "id": "openai-broadcom-chip-inferencia",
+      "title": "OpenAI y Broadcom presentan un chip propio para inferencia de IA",
+      "summary": "OpenAI y Broadcom habrian presentado Jalapeno, un ASIC de inferencia para cargas de LLMs y agentes.",
+      "source": {
+        "name": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/broadcom-and-openai-unveil-custom-built-jalapeno-inference-processor-openais-first-chip-is-a-massive-reticle-sized-asic-built-in-an-ultra-fast-nine-month-development-cycle",
+        "type": "media",
+        "publishedAt": "2026-06-28"
+      },
+      "evidence": {
+        "claim": "El chip Jalapeno estaria disenado para inferencia de LLMs y sus muestras ya correrian en laboratorio.",
+        "confidence": "medium",
+        "checkedAt": "2026-06-28T15:26:32-06:00",
+        "notes": "Requiere validacion con comunicados de OpenAI, Broadcom o documentacion tecnica."
+      },
+      "impact": {
+        "level": "high",
+        "area": "infraestructura de IA",
+        "why": "Un chip propio podria reducir dependencia de GPUs, costos de inferencia y latencia en productos basados en agentes."
+      },
+      "action": {
+        "recommendation": "Observar cambios en precios, limites de uso, latencia y disponibilidad de modelos optimizados para inferencia.",
+        "nextReviewDate": "2026-07-05"
+      },
+      "status": "tracking"
+    },
+    {
+      "id": "anthropic-alibaba-destilacion-claude",
+      "title": "Anthropic acusa a Alibaba de destilar Claude con millones de interacciones",
+      "summary": "Anthropic afirma que una operacion asociada a Alibaba uso cuentas falsas e interacciones masivas para extraer comportamiento de Claude.",
+      "source": {
+        "name": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-claims-that-chinas-alibaba-illicitly-distilled-its-models-from-april-to-june-2026-says-effort-involved-25-000-fake-accounts-and-28-8-million-exchanges-on-claude",
+        "type": "media",
+        "publishedAt": "2026-06-28"
+      },
+      "evidence": {
+        "claim": "La acusacion menciona casi 25,000 cuentas falsas y 28.8 millones de intercambios con Claude entre abril y junio de 2026.",
+        "confidence": "medium",
+        "checkedAt": "2026-06-28T15:26:32-06:00",
+        "notes": "Debe validarse con publicacion directa de Anthropic y respuesta de Alibaba."
+      },
+      "impact": {
+        "level": "high",
+        "area": "seguridad de modelos y competencia",
+        "why": "La extraccion de comportamiento se convierte en riesgo competitivo para proveedores de modelos y productos LLM."
+      },
+      "action": {
+        "recommendation": "Revisar limites de uso, deteccion de abuso, terminos de servicio y senales de extraccion si se opera un producto LLM.",
+        "nextReviewDate": "2026-07-03"
+      },
+      "status": "validate"
+    },
+    {
+      "id": "modelos-chinos-ciberseguridad-anthropic",
+      "title": "Modelos chinos igualan a Anthropic en tareas de ciberseguridad",
+      "summary": "Modelos chinos como GLM-5.2 de Zhipu AI alcanzarian rendimiento comparable a Anthropic Mythos en deteccion de bugs.",
+      "source": {
+        "name": "The Wall Street Journal",
+        "url": "https://www.wsj.com/tech/ai/chinese-ai-anthropic-mythos-cybersecurity-574b02c2",
+        "type": "media",
+        "publishedAt": "2026-06-28"
+      },
+      "evidence": {
+        "claim": "La cobertura reporta comparabilidad en tareas de busqueda de vulnerabilidades entre modelos chinos y Anthropic Mythos.",
+        "confidence": "medium",
+        "checkedAt": "2026-06-28T15:26:32-06:00",
+        "notes": "Requiere comparar benchmarks, metodologia y disponibilidad real de los modelos."
+      },
+      "impact": {
+        "level": "high",
+        "area": "modelos abiertos, competencia y seguridad",
+        "why": "Si se confirma, la ventaja de modelos propietarios de EE. UU. en ciberseguridad podria reducirse rapidamente."
+      },
+      "action": {
+        "recommendation": "Comparar benchmarks reales, licencias, riesgos de seguridad y viabilidad de modelos abiertos para flujos internos.",
+        "nextReviewDate": "2026-07-05"
+      },
+      "status": "validate"
+    }
+  ]
+}

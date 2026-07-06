@@ -17,3 +17,5 @@ recordings/
 *.db
 *.pem
 *.key
+__pycache__/
+*.pyc

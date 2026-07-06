@@ -1,0 +1,145 @@
+{
+  "contractVersion": "1.0.0",
+  "queryDate": "2026-07-04",
+  "generatedAt": "2026-07-04T12:54:44-06:00",
+  "topic": "Noticias recientes de inteligencia artificial",
+  "query": "Busca nuevas noticias de AI para el dia de hoy y conviertelas en senales de AI Radar",
+  "locale": "es-MX",
+  "signals": [
+    {
+      "id": "openai-stargate-uk-inversion-cuestionada",
+      "title": "OpenAI enfrenta dudas por el proyecto Stargate UK",
+      "summary": "The Guardian reporto que OpenAI y Nscale aparentemente no visitaron un sitio clave del proyecto Stargate UK y que parte de la inversion anunciada podria haber sido hipotetica.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/technology/2026/jul/04/openai-apparent-failure-visit-key-site-questions-stargate-uk-project",
+        "type": "media",
+        "publishedAt": "2026-07-04"
+      },
+      "evidence": {
+        "claim": "El proyecto Stargate UK fue pausado y existen dudas sobre coordinacion local, capacidad energetica e inversion realmente comprometida.",
+        "confidence": "medium",
+        "checkedAt": "2026-07-04T12:54:44-06:00",
+        "notes": "Senal basada en investigacion periodistica y solicitudes FoI citadas por el medio; requiere confirmacion directa de OpenAI, Nscale o gobierno del Reino Unido."
+      },
+      "impact": {
+        "level": "high",
+        "area": "infraestructura de IA",
+        "why": "La viabilidad de grandes proyectos de computo depende de energia, permisos, capital comprometido y coordinacion publica-privada."
+      },
+      "action": {
+        "recommendation": "Monitorear comunicados oficiales de OpenAI, Nscale, Nvidia y gobierno britanico antes de asumir capacidad futura en Reino Unido.",
+        "nextReviewDate": "2026-07-11"
+      },
+      "status": "validate"
+    },
+    {
+      "id": "meta-watermelon-alcanza-gpt-55",
+      "title": "Meta afirma internamente que Watermelon alcanza a GPT-5.5",
+      "summary": "Business Insider reporto que Alexandr Wang dijo en una reunion interna que el proximo modelo de Meta, Watermelon, ya alcanzo a GPT-5.5 en benchmarks seguidos por la industria.",
+      "source": {
+        "name": "Business Insider",
+        "url": "https://www.businessinsider.com/meta-ai-model-catches-up-openai-gpt-5-says-2026-7",
+        "type": "media",
+        "publishedAt": "2026-07-02"
+      },
+      "evidence": {
+        "claim": "Watermelon, el siguiente modelo de Meta despues de Muse Spark, estaria cerrando la brecha con OpenAI en rendimiento de modelos frontera.",
+        "confidence": "low",
+        "checkedAt": "2026-07-04T12:54:44-06:00",
+        "notes": "Reporte basado en fuentes internas; Meta declino comentar y no se publicaron benchmarks especificos."
+      },
+      "impact": {
+        "level": "high",
+        "area": "modelos frontera y competencia",
+        "why": "Si se confirma, Meta podria volver a competir directamente con OpenAI, Anthropic y Google en modelos de alto rendimiento."
+      },
+      "action": {
+        "recommendation": "Esperar evaluaciones publicas, benchmarks reproducibles y disponibilidad de API antes de planear migraciones o pruebas tecnicas.",
+        "nextReviewDate": "2026-07-10"
+      },
+      "status": "validate"
+    },
+    {
+      "id": "anthropic-daniela-amodei-riesgos-ia",
+      "title": "Anthropic defiende una postura dual sobre beneficios y riesgos de IA",
+      "summary": "Le Monde publico una entrevista con Daniela Amodei sobre expansion internacional de Anthropic, seguridad de modelos, bioseguridad, desinformacion, empleo y limites eticos.",
+      "source": {
+        "name": "Le Monde",
+        "url": "https://www.lemonde.fr/en/economy/article/2026/07/02/anthropic-president-daniela-amodei-we-must-embrace-both-the-positive-side-and-the-dark-side-of-ai_6755092_19.html",
+        "type": "media",
+        "publishedAt": "2026-07-02"
+      },
+      "evidence": {
+        "claim": "Anthropic mantiene enfoque empresarial y de seguridad, con despliegues limitados y pruebas extensas para modelos avanzados.",
+        "confidence": "medium",
+        "checkedAt": "2026-07-04T12:54:44-06:00",
+        "notes": "Entrevista directa a ejecutiva de Anthropic, pero conviene contrastar con documentos tecnicos y politicas oficiales de despliegue."
+      },
+      "impact": {
+        "level": "medium",
+        "area": "gobernanza y adopcion empresarial",
+        "why": "La postura de Anthropic influye en como empresas evalan riesgos, contratos, restricciones de uso y despliegue internacional."
+      },
+      "action": {
+        "recommendation": "Revisar terminos de uso y documentacion de seguridad de Claude antes de incorporarlo en flujos regulados o sensibles.",
+        "nextReviewDate": "2026-07-09"
+      },
+      "status": "tracking"
+    },
+    {
+      "id": "ai-coding-tools-duplican-prs-empresa",
+      "title": "Estudio reporta que herramientas de codigo con IA duplicaron PRs por ingeniero",
+      "summary": "Un paper en arXiv analizo 802 desarrolladores y 196,212 pull requests, reportando throughput per capita de 2.09x frente a la linea base previa.",
+      "source": {
+        "name": "arXiv",
+        "url": "https://arxiv.org/abs/2607.01904",
+        "type": "primary",
+        "publishedAt": "2026-07-02"
+      },
+      "evidence": {
+        "claim": "La adopcion acumulada de herramientas de codigo con IA se asocio con mayor throughput, pero tambien duplico la carga de revision.",
+        "confidence": "medium",
+        "checkedAt": "2026-07-04T12:54:44-06:00",
+        "notes": "Estudio cuantitativo no aleatorizado; los autores advierten que no debe leerse como atribucion causal exacta."
+      },
+      "impact": {
+        "level": "high",
+        "area": "productividad de software",
+        "why": "La productividad con IA puede mover el cuello de botella desde escritura de codigo hacia revision, automatizacion y control de calidad."
+      },
+      "action": {
+        "recommendation": "Medir PRs, carga de revision, revert rate y tiempo de merge antes de imponer objetivos de productividad con IA.",
+        "nextReviewDate": "2026-07-18"
+      },
+      "status": "act"
+    },
+    {
+      "id": "microsoft-cli-agents-adopcion-impacto",
+      "title": "Estudio sobre agentes CLI en Microsoft reporta 24% mas PRs en adoptantes",
+      "summary": "Un paper en arXiv estudio el rollout temprano de Claude Code y GitHub Copilot CLI en Microsoft, observando adopcion social y mayor actividad de PRs entre usuarios.",
+      "source": {
+        "name": "arXiv",
+        "url": "https://arxiv.org/abs/2607.01418",
+        "type": "primary",
+        "publishedAt": "2026-07-01"
+      },
+      "evidence": {
+        "claim": "Los adoptantes de agentes CLI fusionaron aproximadamente 24% mas pull requests que lo estimado sin adopcion, aunque PRs no equivalen directamente a valor entregado.",
+        "confidence": "medium",
+        "checkedAt": "2026-07-04T12:54:44-06:00",
+        "notes": "El estudio usa PRs como proxy de output y enfatiza que adopcion, retencion y valor deben medirse por organizacion."
+      },
+      "impact": {
+        "level": "medium",
+        "area": "agentes de codigo y rollout empresarial",
+        "why": "Los resultados sugieren que la adopcion visible entre pares puede ser tan importante como la disponibilidad tecnica del agente."
+      },
+      "action": {
+        "recommendation": "Planear pilotos de agentes CLI con metricas de adopcion, retencion, gasto de tokens, calidad y efecto en revisiones.",
+        "nextReviewDate": "2026-07-18"
+      },
+      "status": "tracking"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "contractVersion": "1.0.0",
+  "generatedAt": "2026-07-05T12:32:40-06:00",
+  "sourceOfTruth": {
+    "type": "notion",
+    "pageTitle": "AI Radar Source Admin",
+    "pageUrl": "https://app.notion.com/p/394775dba31e8102bb23dcb27b3636d2",
+    "databaseTitle": "AI Radar Sources",
+    "databaseUrl": "https://app.notion.com/p/c4f2c9c7d5ed49c8b76d030844cf35b4",
+    "dataSourceId": "477924ac-461e-4f13-9040-a421733106f6",
+    "dataSourceUrl": "collection://477924ac-461e-4f13-9040-a421733106f6",
+    "lastSyncedAt": "2026-07-05T12:32:40-06:00"
+  },
+  "fallback": {
+    "onNotionUnavailable": {
+      "status": "cache",
+      "message": "Notion no respondio o no devolvio fuentes activas; usar data/sources/ai-radar-sources.cache.json como snapshot local.",
+      "nextStep": "Reportar el fallback en la respuesta y reintentar sincronizacion con Notion antes de guardar nuevas fuentes."
+    },
+    "onCacheUnavailable": {
+      "status": "general-search",
+      "message": "No hay fuentes activas disponibles desde Notion ni desde cache local; usar busqueda web general con preferencia por fuentes primarias.",
+      "nextStep": "Marcar evidencia con confianza conservadora y registrar que la fuente no vino del catalogo administrado."
+    }
+  },
+  "subagents": {
+    "primary-source": {
+      "description": "Monitorea fuentes oficiales y valida claims directamente contra anuncios, docs o release notes.",
+      "categories": [
+        "Official"
+      ],
+      "sources": [
+        {
+          "name": "AI at Meta Blog",
+          "category": "Official",
+          "status": "Active",
+          "url": "https://ai.meta.com/blog/",
+          "frequency": "Weekly",
+          "priority": "High",
+          "lastReviewed": "2026-07-05",
+          "notes": "Fuente oficial para Llama, open source, investigacion, infraestructura y avances de IA en Meta."
+        },
+        {
+          "name": "Anthropic Newsroom",
+          "category": "Official",
+          "status": "Active",
+          "url": "https://www.anthropic.com/news",
+          "frequency": "Daily",
+          "priority": "High",
+          "lastReviewed": "2026-07-05",
+          "notes": "Fuente primaria para modelos, producto, safety, politica y partners de Anthropic; publica con fechas y categorias claras."
+        },
+        {
+          "name": "Google DeepMind News",
+          "category": "Official",
+          "status": "Active",
+          "url": "https://deepmind.google/blog/",
+          "frequency": "Daily",
+          "priority": "High",
+          "lastReviewed": "2026-07-05",
+          "notes": "Fuente primaria para Gemini, Gemma, ciencia, robotica, evals y seguridad de Google DeepMind."
+        },
+        {
+          "name": "Mistral AI News",
+          "category": "Official",
+          "status": "Active",
+          "url": "https://mistral.ai/news/",
+          "frequency": "Weekly",
+          "priority": "High",
+          "lastReviewed": "2026-07-05",
+          "notes": "Fuente primaria para modelos abiertos y comerciales, agentes, research y despliegues europeos de Mistral."
+        },
+        {
+          "name": "OpenAI News",
+          "category": "Official",
+          "status": "Active",
+          "url": "https://openai.com/news/",
+          "frequency": "Daily",
+          "priority": "High",
+          "lastReviewed": "2026-07-05",
+          "notes": "Fuente oficial para lanzamientos, comunicados y cambios de producto de OpenAI."
+        },
+        {
+          "name": "Microsoft Source: AI",
+          "category": "Official",
+          "status": "Active",
+          "url": "https://news.microsoft.com/source/topics/ai/",
+          "frequency": "Weekly",
+          "priority": "Medium",
+          "lastReviewed": "2026-07-05",
+          "notes": "Fuente oficial para enterprise AI, seguridad, productividad, Copilot y adopcion corporativa de Microsoft."
+        }
+      ]
+    },
+    "technical-repo": {
+      "description": "Monitorea repositorios tecnicos para ejemplos, SDKs, patrones de implementacion y cambios practicos.",
+      "categories": [
+        "Technical repository"
+      ],
+      "sources": [
+        {
+          "name": "arXiv cs.AI recent",
+          "category": "Technical repository",
+          "status": "Active",
+          "url": "https://arxiv.org/list/cs.AI/recent",
+          "frequency": "Daily",
+          "priority": "High",
+          "lastReviewed": "2026-07-05",
+          "notes": "Radar temprano de papers de IA; requiere curacion fuerte, pero detecta investigacion antes de medios."
+        },
+        {
+          "name": "OpenAI Cookbook",
+          "category": "Technical repository",
+          "status": "Active",
+          "url": "https://github.com/openai/openai-cookbook",
+          "frequency": "Weekly",
+          "priority": "High",
+          "lastReviewed": "2026-07-05",
+          "notes": "Repositorio tecnico para ejemplos, patrones de implementacion y cambios practicos en uso de APIs."
+        },
+        {
+          "name": "Hugging Face Transformers Releases",
+          "category": "Technical repository",
+          "status": "Active",
+          "url": "https://github.com/huggingface/transformers/releases",
+          "frequency": "On release",
+          "priority": "Medium",
+          "lastReviewed": "2026-07-05",
+          "notes": "Cambios de soporte a modelos, arquitecturas y tooling en una libreria central del ecosistema de IA."
+        }
+      ]
+    },
+    "community-signal": {
+      "description": "Monitorea comunidades para detectar adopcion temprana, discusion tecnica y preocupaciones de builders.",
+      "categories": [
+        "Community"
+      ],
+      "sources": [
+        {
+          "name": "Hugging Face Trending Papers",
+          "category": "Community",
+          "status": "Active",
+          "url": "https://huggingface.co/papers/trending",
+          "frequency": "Daily",
+          "priority": "High",
+          "lastReviewed": "2026-07-05",
+          "notes": "Senal comunitaria de papers con traccion entre practitioners; util para priorizar arXiv por interes real."
+        },
+        {
+          "name": "Latent.Space / AINews",
+          "category": "Community",
+          "status": "Active",
+          "url": "https://www.latent.space/",
+          "frequency": "Daily",
+          "priority": "High",
+          "lastReviewed": "2026-07-05",
+          "notes": "Curacion fuerte para AI engineering, agentes, modelos, infraestructura y entrevistas tecnicas."
+        },
+        {
+          "name": "Hacker News AI Search",
+          "category": "Community",
+          "status": "Active",
+          "url": "https://hn.algolia.com/?q=artificial%20intelligence",
+          "frequency": "Daily",
+          "priority": "Medium",
+          "lastReviewed": "2026-07-05",
+          "notes": "Fuente comunitaria para detectar discusiones tempranas, adopcion informal y preocupaciones tecnicas."
+        },
+        {
+          "name": "Import AI",
+          "category": "Community",
+          "status": "Active",
+          "url": "https://importai.substack.com/",
+          "frequency": "Weekly",
+          "priority": "Medium",
+          "lastReviewed": "2026-07-05",
+          "notes": "Newsletter semanal con analisis de investigacion de frontera y contexto editorial sobre IA."
+        }
+      ]
+    },
+    "media-monitor": {
+      "description": "Monitorea medios secundarios para contexto, tendencias y leads que requieren validacion primaria.",
+      "categories": [
+        "Secondary media"
+      ],
+      "sources": [
+        {
+          "name": "THE DECODER",
+          "category": "Secondary media",
+          "status": "Active",
+          "url": "https://the-decoder.com/",
+          "frequency": "Daily",
+          "priority": "Medium",
+          "lastReviewed": "2026-07-05",
+          "notes": "Medio especializado en IA con cobertura recurrente de modelos, negocio, ciencia y regulacion."
+        },
+        {
+          "name": "The Verge AI",
+          "category": "Secondary media",
+          "status": "Active",
+          "url": "https://www.theverge.com/ai-artificial-intelligence",
+          "frequency": "Daily",
+          "priority": "Medium",
+          "lastReviewed": "2026-07-05",
+          "notes": "Medio secundario para contexto de industria, cobertura de lanzamientos y seguimiento de tendencias."
+        },
+        {
+          "name": "VentureBeat AI",
+          "category": "Secondary media",
+          "status": "Active",
+          "url": "https://venturebeat.com/category/ai",
+          "frequency": "Daily",
+          "priority": "Medium",
+          "lastReviewed": "2026-07-05",
+          "notes": "Cobertura recurrente de enterprise AI, vendors, data infrastructure, seguridad y mercado."
+        }
+      ]
+    }
+  }
+}

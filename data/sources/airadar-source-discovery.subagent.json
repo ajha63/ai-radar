@@ -1,0 +1,54 @@
+{
+  "name": "airadar-source-discovery",
+  "contractVersion": "1.0.0",
+  "createdAt": "2026-07-05T12:32:40-06:00",
+  "purpose": "Buscar en internet fuentes de noticias de IA, evaluarlas, deduplicarlas contra Notion y agregarlas al administrador editorial de AI Radar.",
+  "notion": {
+    "pageTitle": "AI Radar Source Admin",
+    "pageUrl": "https://app.notion.com/p/394775dba31e8102bb23dcb27b3636d2",
+    "databaseTitle": "AI Radar Sources",
+    "databaseUrl": "https://app.notion.com/p/c4f2c9c7d5ed49c8b76d030844cf35b4",
+    "dataSourceId": "477924ac-461e-4f13-9040-a421733106f6",
+    "dataSourceUrl": "collection://477924ac-461e-4f13-9040-a421733106f6"
+  },
+  "dedupeKeys": [
+    "Source",
+    "Source URL"
+  ],
+  "defaultInsert": {
+    "Status": "Active",
+    "date:Last Reviewed:is_datetime": 0
+  },
+  "roles": {
+    "primary-source": {
+      "category": "Official",
+      "selectionRule": "Fuentes oficiales de laboratorios, proveedores, productos, investigacion, seguridad, politica o comunicados institucionales.",
+      "evidenceRule": "Puede elevar confianza a high si el claim esta confirmado directamente por la fuente."
+    },
+    "technical-repo": {
+      "category": "Technical repository",
+      "selectionRule": "Repositorios, hubs, feeds tecnicos, papers, benchmarks y recursos de implementacion con cadencia recurrente.",
+      "evidenceRule": "Usar para detectar cambios tecnicos; validar impacto antes de convertir en senal de producto."
+    },
+    "community-signal": {
+      "category": "Community",
+      "selectionRule": "Comunidades con discusiones tecnicas frecuentes y senales tempranas de adopcion o friccion.",
+      "evidenceRule": "Nunca usar como evidencia primaria; buscar fuente original antes de elevar confianza."
+    },
+    "media-monitor": {
+      "category": "Secondary media",
+      "selectionRule": "Medios con cobertura recurrente de IA, tecnologia, negocio, regulacion o ciencia.",
+      "evidenceRule": "Usar como descubrimiento y contexto; validar claims materiales con fuentes primarias."
+    }
+  },
+  "fallback": {
+    "onNotionUnavailable": {
+      "status": "cache",
+      "message": "Notion no respondio; usar data/sources/ai-radar-sources.cache.json para deduplicar y reportar que la sincronizacion quedo pendiente."
+    },
+    "onCacheUnavailable": {
+      "status": "manual-review",
+      "message": "No hay cache local usable; continuar con busqueda web, pero no afirmar que las fuentes fueron deduplicadas contra el catalogo editorial."
+    }
+  }
+}

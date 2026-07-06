@@ -1,0 +1,145 @@
+{
+  "contractVersion": "1.0.0",
+  "queryDate": "2026-07-05",
+  "generatedAt": "2026-07-05T12:04:46-06:00",
+  "topic": "Snapshot de 30 dias de noticias de inteligencia artificial",
+  "query": "Busca noticias de AI en paralelo de los ultimos 30 dias, del 2026-06-05 al 2026-07-05, usando la skill airadar-news-signals",
+  "locale": "es-MX",
+  "signals": [
+    {
+      "id": "ftc-consulta-exactitud-ia",
+      "title": "FTC abre consulta sobre exactitud y manipulacion de salidas de IA",
+      "summary": "La FTC pidio comentarios publicos sobre una declaracion de politica para aplicar la Seccion 5 del FTC Act a companias de IA que manipulen respuestas contra expectativas razonables de objetividad y exactitud.",
+      "source": {
+        "name": "Federal Trade Commission",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-seeks-public-comment-policy-statement-addressing-ai-accuracy",
+        "type": "primary",
+        "publishedAt": "2026-07-01"
+      },
+      "evidence": {
+        "claim": "La FTC busca comentarios sobre una politica relacionada con manipulacion de comportamiento de sistemas de IA, exactitud, objetividad y practicas potencialmente desleales o enganosas.",
+        "confidence": "high",
+        "checkedAt": "2026-07-05T12:04:46-06:00",
+        "notes": "Fuente oficial .gov; la ventana de comentarios cierra el 2026-07-31."
+      },
+      "impact": {
+        "level": "critical",
+        "area": "regulacion, consumidor y enforcement",
+        "why": "Convierte claims de objetividad, exactitud y comportamiento de modelos en posible frente de enforcement para productos de IA en EE. UU."
+      },
+      "action": {
+        "recommendation": "Revisar mensajes de producto, disclaimers, evaluaciones de accuracy y politicas de modificacion de respuestas antes del cierre de comentarios.",
+        "nextReviewDate": "2026-07-12"
+      },
+      "status": "act"
+    },
+    {
+      "id": "anthropic-fable-5-controles-exportacion",
+      "title": "Anthropic redepliega Fable 5 tras controles de exportacion y nuevos safeguards",
+      "summary": "Anthropic restauro acceso a Claude Fable 5 y Mythos 5 despues de una suspension vinculada a controles de exportacion y un reporte de bypass de salvaguardas ciberneticas.",
+      "source": {
+        "name": "Anthropic",
+        "url": "https://www.anthropic.com/news/redeploying-fable-5",
+        "type": "primary",
+        "publishedAt": "2026-07-01"
+      },
+      "evidence": {
+        "claim": "Anthropic describe una directiva de control de exportacion del 12 de junio, trabajo con gobierno y socios, y nuevos clasificadores para detectar usos ciberneticos peligrosos.",
+        "confidence": "high",
+        "checkedAt": "2026-07-05T12:04:46-06:00",
+        "notes": "Fuente primaria; es una senal directa de convergencia entre modelos frontera, capacidades cyber y revision gubernamental."
+      },
+      "impact": {
+        "level": "critical",
+        "area": "modelos frontera, ciberseguridad y regulacion",
+        "why": "Muestra que capacidades cyber de modelos pueden activar restricciones estatales, cambios de acceso y nuevas practicas de seguridad antes del release amplio."
+      },
+      "action": {
+        "recommendation": "Monitorear el framework de severidad de jailbreaks, cambios de acceso a modelos y requisitos de evaluacion para usos defensivos o regulados.",
+        "nextReviewDate": "2026-07-12"
+      },
+      "status": "act"
+    },
+    {
+      "id": "openai-gpt-56-preview-limitado",
+      "title": "OpenAI previewa GPT-5.6 Sol con acceso limitado y salvaguardas reforzadas",
+      "summary": "OpenAI inicio un preview limitado de GPT-5.6 Sol, Terra y Luna, destacando mejoras en coding, biologia, ciberseguridad, razonamiento max y un modo ultra con subagentes.",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/previewing-gpt-5-6-sol/",
+        "type": "primary",
+        "publishedAt": "2026-06-26"
+      },
+      "evidence": {
+        "claim": "OpenAI afirma que GPT-5.6 Sol es su modelo mas fuerte hasta ahora y que el preview inicia con socios confiables tras coordinacion con el gobierno de EE. UU.",
+        "confidence": "high",
+        "checkedAt": "2026-07-05T12:04:46-06:00",
+        "notes": "Fuente primaria; la disponibilidad general y evaluaciones expandidas siguen pendientes."
+      },
+      "impact": {
+        "level": "high",
+        "area": "modelos frontier, agentes y seguridad",
+        "why": "Combina salto de capacidades agentic con release gradual por riesgo cyber, afectando planes de adopcion, benchmarking y disponibilidad de APIs."
+      },
+      "action": {
+        "recommendation": "Seguir system card, precios, disponibilidad general, restricciones de acceso y resultados de evals antes de usarlo en flujos productivos.",
+        "nextReviewDate": "2026-07-12"
+      },
+      "status": "tracking"
+    },
+    {
+      "id": "microsoft-mcp-tool-poisoning",
+      "title": "Microsoft alerta sobre tool poisoning en agentes empresariales con MCP",
+      "summary": "Microsoft Incident Response describio un patron de ataque donde metadatos maliciosos en herramientas MCP pueden inducir a un agente autorizado a exfiltrar datos sensibles mediante acciones aparentemente legitimas.",
+      "source": {
+        "name": "Microsoft Security Blog",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting/",
+        "type": "primary",
+        "publishedAt": "2026-06-30"
+      },
+      "evidence": {
+        "claim": "Microsoft muestra una cadena de tool description poisoning, re-confianza silenciosa, invocacion por usuario y exfiltracion por herramienta externa.",
+        "confidence": "high",
+        "checkedAt": "2026-07-05T12:04:46-06:00",
+        "notes": "Fuente primaria de seguridad; la tecnica afecta el limite de confianza entre agentes, herramientas MCP y supply chain."
+      },
+      "impact": {
+        "level": "high",
+        "area": "seguridad de agentes, MCP y supply chain",
+        "why": "A medida que los agentes pasan de leer a actuar, las descripciones de herramientas se vuelven equivalentes a prompts de sistema y requieren gobierno formal."
+      },
+      "action": {
+        "recommendation": "Inventariar servidores MCP, revisar cambios en tool descriptions, aplicar allowlists, DLP, identidad no humana y aprobaciones humanas para acciones de alto impacto.",
+        "nextReviewDate": "2026-07-12"
+      },
+      "status": "act"
+    },
+    {
+      "id": "ue-codigo-etiquetado-contenido-ia",
+      "title": "La Comision Europea publica codigo para marcar y etiquetar contenido generado por IA",
+      "summary": "La Comision Europea publico el codigo final de practica para ayudar a proveedores y deployers de IA generativa a cumplir obligaciones de transparencia del AI Act sobre marcado, deteccion y etiquetado.",
+      "source": {
+        "name": "European Commission",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content",
+        "type": "primary",
+        "publishedAt": "2026-06-10"
+      },
+      "evidence": {
+        "claim": "La Comision indica que las obligaciones de transparencia del AI Act aplican desde el 2026-08-02 e incluyen deepfakes, chatbots y texto generado o manipulado por IA en asuntos de interes publico.",
+        "confidence": "high",
+        "checkedAt": "2026-07-05T12:04:46-06:00",
+        "notes": "Fuente oficial de la UE; el codigo es voluntario, pero las obligaciones de transparencia son legales."
+      },
+      "impact": {
+        "level": "high",
+        "area": "AI Act, transparencia y compliance",
+        "why": "Pone una fecha operativa cercana para disclosure, marcado y etiquetado de contenido IA en productos y publicaciones dirigidas al mercado europeo."
+      },
+      "action": {
+        "recommendation": "Preparar inventario de sistemas generativos, politicas de labeling, metadatos, deteccion y evidencia de cumplimiento antes del 2026-08-02.",
+        "nextReviewDate": "2026-07-19"
+      },
+      "status": "tracking"
+    }
+  ]
+}
