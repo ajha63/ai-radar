@@ -47,6 +47,7 @@ El repositorio ya paso del estado inicial minimo a una primera capa local de dat
 - `skills/guardar-senales-airadar/SKILL.md`, skill versionable para persistir fixtures en Supabase cuando el entorno server-side este configurado.
 - `skills/airadar-news-signals/SKILL.md`, version repo de la skill de busqueda con handoff a persistencia.
 - `skills/airadar-source-discovery/SKILL.md`, skill versionable para descubrir fuentes editoriales, deduplicarlas contra Notion y actualizar el cache local.
+- `skills/desarrollo-frontend-airadar/SKILL.md`, skill versionable para construir y verificar frontend con datos declarados, estados, responsividad, accesibilidad, consola limpia y capturas.
 - `supabase/migrations/20260706000000_create_airadar_signal_tables.sql`, migracion inicial pendiente de aplicar contra un proyecto Supabase de desarrollo.
 - `api/signals.js` y `api/signals/import.js`, endpoints server-side para leer e importar senales persistidas.
 - `src/server/`, modulos server-side sin dependencias externas para mapear fixtures y hablar con Supabase REST.
@@ -78,6 +79,7 @@ No existe todavia servidor local de desarrollo, build frontend ni CLI `airadar`.
 
 Comandos disponibles hoy:
 
+- `npm run dev`
 - `python3 scripts/query_signals.py --day 2026-06-28 -n 3 --order impact`
 - `python3 scripts/query_signals.py --order status --limit 5`
 - `python3 scripts/query_signals.py --day 2026-07-04 -n 2 --order title --direction asc`
