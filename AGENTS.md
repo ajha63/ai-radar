@@ -62,3 +62,5 @@ Los pull requests deben explicar el cambio, listar la validación realizada y me
 ## Instrucciones Específicas para Agentes
 
 Antes de implementar, distingue la visión del producto del estado actual del repositorio. No inventes archivos, comandos, integraciones ni servicios desplegados. Prefiere comportamiento local incremental con fixtures antes de APIs externas, bases de datos o automatización.
+
+Cuando agregues o modifiques una funcionalidad de AI Radar, considera activar la skill `airadar-figma-pipeline` para mantener actualizado el mapa visual del proyecto en Figma. La skill debe preparar primero una propuesta gráfica basada solo en funcionalidad real del repositorio y debe pedir autorización explícita al usuario desarrollador antes de crear, editar, publicar o actualizar cualquier contenido en Figma.
