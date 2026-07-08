@@ -128,12 +128,18 @@
 
             <div class="table-footer">
               <span id="result-count">Mostrando 0 señales</span>
-              <nav class="pagination" aria-label="Paginación">
-                <button type="button" aria-label="Página anterior">‹</button>
-                <button class="active" type="button" aria-current="page">1</button>
-                <button type="button">2</button>
-                <button type="button" aria-label="Página siguiente">›</button>
-              </nav>
+              <div class="table-controls">
+                <label class="page-size-control" for="page-size">
+                  <span>Por página</span>
+                  <select id="page-size">
+                    <option value="2">2</option>
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                    <option value="24">24</option>
+                  </select>
+                </label>
+                <nav class="pagination" aria-label="Paginación" hidden></nav>
+              </div>
             </div>
           </section>
 

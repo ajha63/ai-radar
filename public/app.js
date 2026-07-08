@@ -9,6 +9,8 @@ const state = {
   dataSource: null,
   queryDate: null,
   mode: "reader",
+  currentPage: 1,
+  pageSize: 5,
   filters: {
     impacts: new Set(),
     statuses: new Set(),
@@ -45,6 +47,17 @@ const statusLabels = {
   archived: "Archivada",
 };
 
+const sourceIconPaths = {
+  "arxiv.org": "/static/browse/0.3.4/images/icons/favicon-32x32.png",
+  "anthropic.com": "/images/icons/favicon-32x32.png",
+  "blog.google": "/favicon.ico",
+  "digital-strategy.ec.europa.eu": "/themes/custom/ewcms_ds/favicon.ico",
+  "openai.com": "/favicon.ico",
+  "www.anthropic.com": "/images/icons/favicon-32x32.png",
+  "www.ftc.gov": "/themes/custom/ftc_uswds/favicon.ico",
+  "www.theguardian.com": "https://assets.guim.co.uk/static/frontend/icons/homescreen/apple-touch-icon.svg",
+};
+
 const els = {
   statusMessage: document.querySelector("#status-message"),
   signalsBody: document.querySelector("#signals-body"),
@@ -53,6 +66,8 @@ const els = {
   emptyState: document.querySelector("#empty-state"),
   categoryFilter: document.querySelector("#category-filter"),
   resultCount: document.querySelector("#result-count"),
+  pageSize: document.querySelector("#page-size"),
+  pagination: document.querySelector(".pagination"),
   queueSummary: document.querySelector("#queue-summary"),
   metricTotal: document.querySelector("#metric-total"),
   metricNew: document.querySelector("#metric-new"),
@@ -100,6 +115,32 @@ async function init() {
 function wireEvents() {
   els.categoryFilter.addEventListener("change", () => {
     applyFilters();
+  });
+
+  els.pageSize.addEventListener("change", () => {
+    state.pageSize = Number.parseInt(els.pageSize.value, 10);
+    state.currentPage = 1;
+    renderSignals();
+  });
+
+  els.pagination.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-page]");
+    if (!button) return;
+    state.currentPage = Number.parseInt(button.dataset.page, 10);
+    renderSignals();
+  });
+
+  els.signalsBody.addEventListener("click", (event) => {
+    const row = event.target.closest("tr[data-signal-id]");
+    if (row) selectSignal(row.dataset.signalId);
+  });
+
+  els.signalsBody.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const row = event.target.closest("tr[data-signal-id]");
+    if (!row) return;
+    event.preventDefault();
+    selectSignal(row.dataset.signalId);
   });
 
   els.openFilters.addEventListener("click", () => {
@@ -274,6 +315,7 @@ function applyFilters() {
     if (state.filters.sourceType !== "all" && signal.source.type !== state.filters.sourceType) return false;
     return true;
   });
+  state.currentPage = 1;
   state.selectedId = state.visibleSignals.some((signal) => signal.id === state.selectedId) ? state.selectedId : null;
   renderSignals();
   renderQueue();
@@ -287,16 +329,25 @@ function applyFilters() {
 function renderSignals() {
   els.emptyState.hidden = state.visibleSignals.length !== 0;
   document.querySelector(".signal-table-wrap").hidden = state.visibleSignals.length === 0;
-  els.resultCount.textContent = `Mostrando ${state.visibleSignals.length} de ${state.allSignals.length} señales`;
+  const total = state.visibleSignals.length;
+  const pageCount = Math.max(1, Math.ceil(total / state.pageSize));
+  state.currentPage = Math.min(state.currentPage, pageCount);
+  const startIndex = total === 0 ? 0 : (state.currentPage - 1) * state.pageSize;
+  const pageSignals = state.visibleSignals.slice(startIndex, startIndex + state.pageSize);
+  const endIndex = startIndex + pageSignals.length;
+  els.resultCount.textContent = total === 0
+    ? `Mostrando 0 de ${state.allSignals.length} señales`
+    : `Mostrando ${startIndex + 1}-${endIndex} de ${total} señales`;
+  renderPagination(pageCount);
 
-  els.signalsBody.innerHTML = state.visibleSignals.map((signal, index) => {
+  els.signalsBody.innerHTML = pageSignals.map((signal, index) => {
     const isSelected = signal.id === state.selectedId;
     return `
       <tr tabindex="0" class="${isSelected ? "active" : ""}" data-signal-id="${escapeAttribute(signal.id)}">
-        <td class="rank-cell">${index + 1}</td>
+        <td class="rank-cell" data-label="Ranking">${startIndex + index + 1}</td>
         <td>
           <div class="signal-main">
-            <span class="source-logo" aria-hidden="true">${escapeHtml(sourceInitials(signal.source.name))}</span>
+            ${renderSourceLogo(signal.source)}
             <span>
               <span class="signal-title">${escapeHtml(signal.title)}</span>
               <span class="signal-summary">${escapeHtml(signal.summary ?? signal.evidence.claim)}</span>
@@ -307,16 +358,16 @@ function renderSignals() {
             </span>
           </div>
         </td>
-        <td><span class="score">${signal.score}</span> <span class="spark" aria-hidden="true">⌁</span></td>
-        <td><span class="impact ${escapeAttribute(signal.impact.level)}">${impactLabels[signal.impact.level]}</span></td>
-        <td>
+        <td data-label="Puntuación"><span class="score">${signal.score}</span> <span class="spark" aria-hidden="true">⌁</span></td>
+        <td data-label="Impacto"><span class="impact ${escapeAttribute(signal.impact.level)}">${impactLabels[signal.impact.level]}</span></td>
+        <td data-label="Confianza">
           <span class="confidence">
             <span>${signal.confidenceNumber.toFixed(2)}</span>
             ${renderDots(signal.evidence.confidence)}
           </span>
         </td>
-        <td>${relativeAge(signal.source.publishedAt)}<br><span class="signal-summary">${escapeHtml(signal.source.publishedAt ?? "")}</span></td>
-        <td>
+        <td data-label="Recencia">${relativeAge(signal.source.publishedAt)}<br><span class="signal-summary">${escapeHtml(signal.source.publishedAt ?? "")}</span></td>
+        <td data-label="Trazabilidad">
           <span class="trace" aria-label="Trazabilidad">
             <button class="trace-button" type="button" aria-label="${Math.max(1, signal.traceEvidence)} evidencias">E${Math.max(1, signal.traceEvidence)}</button>
             <button class="trace-button" type="button" aria-label="${signal.traceSources} fuentes">F${signal.traceSources}</button>
@@ -327,15 +378,30 @@ function renderSignals() {
     `;
   }).join("");
 
-  els.signalsBody.querySelectorAll("tr").forEach((row) => {
-    row.addEventListener("click", () => selectSignal(row.dataset.signalId));
-    row.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        selectSignal(row.dataset.signalId);
-      }
-    });
-  });
+}
+
+function renderPagination(pageCount) {
+  els.pagination.hidden = pageCount <= 1;
+  if (pageCount <= 1) {
+    els.pagination.innerHTML = "";
+    return;
+  }
+
+  const previousPage = Math.max(1, state.currentPage - 1);
+  const nextPage = Math.min(pageCount, state.currentPage + 1);
+  const pageButtons = Array.from({ length: pageCount }, (_, index) => {
+    const page = index + 1;
+    const isActive = page === state.currentPage;
+    return `
+      <button class="${isActive ? "active" : ""}" type="button" data-page="${page}" ${isActive ? 'aria-current="page"' : ""}>${page}</button>
+    `;
+  }).join("");
+
+  els.pagination.innerHTML = `
+    <button type="button" data-page="${previousPage}" aria-label="Página anterior" ${state.currentPage === 1 ? "disabled" : ""}>‹</button>
+    ${pageButtons}
+    <button type="button" data-page="${nextPage}" aria-label="Página siguiente" ${state.currentPage === pageCount ? "disabled" : ""}>›</button>
+  `;
 }
 
 function selectSignal(id) {
@@ -531,6 +597,33 @@ function renderDots(confidence) {
       ${Array.from({ length: 5 }, (_, index) => `<span class="dot ${index < activeCount ? `active ${confidence}` : ""}"></span>`).join("")}
     </span>
   `;
+}
+
+function renderSourceLogo(source) {
+  const initials = sourceInitials(source.name);
+  const iconUrl = sourceIconUrl(source.url);
+  const label = escapeAttribute(source.name);
+  const fallback = `<span class="source-logo-fallback" data-initials="${escapeAttribute(initials)}" aria-hidden="true"></span>`;
+  if (!iconUrl) {
+    return `<span class="source-logo source-logo--fallback" aria-label="${label}">${fallback}</span>`;
+  }
+
+  return `
+    <span class="source-logo" aria-label="${label}">
+      <img src="${escapeAttribute(iconUrl)}" alt="" loading="lazy" onerror="this.remove(); this.parentElement.classList.add('source-logo--fallback');">
+      ${fallback}
+    </span>
+  `;
+}
+
+function sourceIconUrl(sourceUrl) {
+  try {
+    const url = new URL(sourceUrl);
+    const path = sourceIconPaths[url.hostname] ?? "/favicon.ico";
+    return path.startsWith("https://") ? path : `${url.origin}${path}`;
+  } catch {
+    return "";
+  }
 }
 
 function relativeAge(dateText) {
