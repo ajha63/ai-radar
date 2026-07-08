@@ -80,6 +80,7 @@ Existe un servidor local simple para el frontend y las funciones de lectura. Tod
 Comandos disponibles hoy:
 
 - `npm run dev`
+- `npm run notify:change`
 - `python3 scripts/query_signals.py --day 2026-06-28 -n 3 --order impact`
 - `python3 scripts/query_signals.py --order status --limit 5`
 - `python3 scripts/query_signals.py --day 2026-07-04 -n 2 --order title --direction asc`
@@ -90,6 +91,7 @@ Comandos disponibles hoy:
 - `npm run test:python`
 - `npm run sync:source-cache -- --name "NVIDIA AI Blog" --url "https://blogs.nvidia.com/blog/category/deep-learning/" --category "Official" --frequency "Daily" --priority "Medium" --last-reviewed "2026-07-08" --notes "Fuente oficial para anuncios de IA aplicada, infraestructura acelerada y casos de uso NVIDIA."`
 - `node scripts/import_signals_to_supabase.mjs data/daily/2026-07-05.json`
+- `node scripts/send_change_notification.mjs --send`
 
 Cuando se agreguen nuevos comandos de desarrollo, build, test o automatizacion, documentarlos aqui antes de asumir que existen.
 
@@ -123,6 +125,35 @@ La persistencia remota es server-side y esta documentada en `docs/persistencia-s
 Estado actual: la migracion inicial ya fue aplicada al proyecto Supabase de desarrollo `AIradar` (`xgprxcxwfvgagfcurumj`). Configurar secretos locales o de despliegue sigue requiriendo aprobacion explicita. Mientras la API no tenga variables de entorno, `data/daily/` sigue siendo la fuente local disponible.
 
 Para desarrollo local, `npm run dev` carga `.env` desde la raiz del repositorio sin sobrescribir variables ya exportadas en el shell. Si `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` estan disponibles, `/api/signals` lee Supabase; si faltan, usa fixtures locales y reporta el origen de datos en la interfaz.
+
+## Notificaciones de Publicacion
+
+AI Radar incluye un pipeline versionado en `.github/workflows/notify-published-change.yml` para preparar un correo cuando se publica un cambio en GitHub o cuando GitHub recibe un `deployment_status` exitoso asociado a Vercel.
+
+Por seguridad, el comportamiento predeterminado es `dry-run`: el workflow compone el correo y lo imprime en la salida del job, pero no lo envia. El destinatario configurado por defecto es `hernandez.alvaro@gmail.com`.
+
+Comando local para revisar el correo que se generaria:
+
+- `npm run notify:change`
+
+El envio real por Gmail API queda detras de variables de entorno seguras y requiere ejecutar:
+
+- `node scripts/send_change_notification.mjs --send`
+
+Secretos requeridos para envio real desde GitHub Actions:
+
+- `GMAIL_CLIENT_ID`
+- `GMAIL_CLIENT_SECRET`
+- `GMAIL_REFRESH_TOKEN`
+- `GMAIL_FROM`
+
+Variables opcionales para enriquecer datos de Vercel:
+
+- `VERCEL_PROJECT_ID`
+- `VERCEL_PROJECT_NAME`
+- `SEND_CHANGE_EMAIL=true`, como variable del repositorio, activa el envio automatico. Tambien puede activarse manualmente con el input `send_email=true` en `workflow_dispatch`.
+
+El correo incluye repositorio, rama, autor, commit, archivos cambiados, enlace del workflow y, cuando exista, URL, ambiente y estado del deployment de Vercel.
 
 ## Stack Objetivo
 

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve_frontend.mjs",
+    "notify:change": "node scripts/send_change_notification.mjs --dry-run",
     "sync:source-cache": "node scripts/sync_source_cache.mjs",
     "test": "node --test test-node/*.test.js && python3 -m unittest discover -s tests",
     "test:node": "node --test test-node/*.test.js",
