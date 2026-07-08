@@ -2,13 +2,15 @@ import { createReadStream, promises as fs } from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { queryLocalSignals } from "../src/server/localFixtures.js";
+import { loadLocalEnv } from "../src/server/localEnv.js";
 import { querySignals } from "../src/server/supabaseRest.js";
-import { sortSignals } from "../src/server/signalContract.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const publicDir = path.join(rootDir, "public");
 const port = Number.parseInt(process.env.PORT ?? "4173", 10);
+loadLocalEnv({ envPath: path.join(rootDir, ".env") });
 
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
@@ -29,9 +31,21 @@ const server = http.createServer(async (request, response) => {
 
     await serveFile(url.pathname, response);
   } catch (error) {
-    response.writeHead(500, { "content-type": "application/json; charset=utf-8" });
-    response.end(JSON.stringify({ error: error.message }));
+    const status = Number.isInteger(error.statusCode) ? error.statusCode : 500;
+    response.writeHead(status, { "content-type": "application/json; charset=utf-8" });
+    response.end(JSON.stringify({
+      error: error.publicMessage ?? "Unexpected server error.",
+      code: error.code ?? "server_error",
+    }));
   }
+});
+
+server.on("error", (error) => {
+  if (error.code === "EADDRINUSE") {
+    process.stderr.write(`Port ${port} is already in use. Try PORT=${port + 1} npm run dev.\n`);
+    process.exit(1);
+  }
+  throw error;
 });
 
 server.listen(port, () => {
@@ -55,45 +69,8 @@ async function handleSignalsApi(url, response) {
     return;
   }
 
-  const payload = await queryLocalFixture(params);
+  const payload = await queryLocalSignals(params, { rootDir });
   sendJson(response, payload);
-}
-
-async function queryLocalFixture(params) {
-  const requestedDay = params.day;
-  const fixturePath = requestedDay
-    ? path.join(rootDir, "data", "daily", `${requestedDay}.json`)
-    : await latestFixturePath();
-  const fixture = JSON.parse(await fs.readFile(fixturePath, "utf8"));
-  const limit = positiveInteger(params.limit ?? fixture.signals.length);
-  const order = params.order ?? "original";
-  const direction = params.direction === "asc" ? "asc" : "desc";
-  const signals = sortSignals(fixture.signals, order, direction).slice(0, limit);
-
-  return {
-    queryDate: fixture.queryDate,
-    count: signals.length,
-    limit,
-    order,
-    direction: order === "original" ? "fixture" : direction,
-    signals,
-    dataSource: {
-      kind: "fixture",
-      path: path.relative(rootDir, fixturePath),
-      backing: "local-dev-server",
-    },
-  };
-}
-
-async function latestFixturePath() {
-  const dailyDir = path.join(rootDir, "data", "daily");
-  const files = (await fs.readdir(dailyDir))
-    .filter((file) => /^\d{4}-\d{2}-\d{2}\.json$/.test(file))
-    .sort();
-  if (files.length === 0) {
-    throw new Error("No local daily fixtures found.");
-  }
-  return path.join(dailyDir, files.at(-1));
 }
 
 async function serveFile(pathname, response) {
@@ -126,12 +103,4 @@ async function serveFile(pathname, response) {
 function sendJson(response, payload) {
   response.writeHead(200, { "content-type": "application/json; charset=utf-8" });
   response.end(JSON.stringify(payload));
-}
-
-function positiveInteger(value) {
-  const number = Number.parseInt(value, 10);
-  if (!Number.isInteger(number) || number < 1) {
-    throw new Error("limit must be greater than 0.");
-  }
-  return number;
 }

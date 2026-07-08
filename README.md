@@ -75,7 +75,7 @@ Cada senal debe incluir fuente, evidencia, impacto, accion recomendada y estado.
 
 ## Comandos Disponibles
 
-No existe todavia servidor local de desarrollo, build frontend ni CLI `airadar`. Si existe `package.json` para pruebas Node.js y validacion combinada.
+Existe un servidor local simple para el frontend y las funciones de lectura. Todavia no existe build frontend ni CLI `airadar`. `package.json` contiene pruebas Node.js y validacion combinada.
 
 Comandos disponibles hoy:
 
@@ -88,9 +88,28 @@ Comandos disponibles hoy:
 - `npm test`
 - `npm run test:node`
 - `npm run test:python`
+- `npm run sync:source-cache -- --name "NVIDIA AI Blog" --url "https://blogs.nvidia.com/blog/category/deep-learning/" --category "Official" --frequency "Daily" --priority "Medium" --last-reviewed "2026-07-08" --notes "Fuente oficial para anuncios de IA aplicada, infraestructura acelerada y casos de uso NVIDIA."`
 - `node scripts/import_signals_to_supabase.mjs data/daily/2026-07-05.json`
 
 Cuando se agreguen nuevos comandos de desarrollo, build, test o automatizacion, documentarlos aqui antes de asumir que existen.
+
+## Publicacion en Vercel
+
+AI Radar se publica como proyecto sin framework:
+
+- Framework preset: `Other`.
+- Build command: vacio.
+- Output directory: `public`.
+- Functions: `api/**/*.js`.
+
+El deploy puede leer Supabase si las variables server-side estan configuradas. Si faltan `SUPABASE_URL` o `SUPABASE_SERVICE_ROLE_KEY`, `GET /api/signals` usa los fixtures versionados de `data/daily/` como respaldo de demostracion. `vercel.json` incluye esos fixtures en el paquete de funciones.
+
+Variables para Vercel:
+
+- `SUPABASE_URL`: URL del proyecto Supabase.
+- `SUPABASE_SERVICE_ROLE_KEY`: secreto server-side; nunca debe exponerse en frontend.
+- `AIRADAR_API_TOKEN`: requerido solo para `POST /api/signals/import`.
+- `SUPABASE_ANON_KEY`: reservado para frontend futuro; no usado actualmente.
 
 ## Persistencia Supabase
 
@@ -102,6 +121,8 @@ La persistencia remota es server-side y esta documentada en `docs/persistencia-s
 - API importacion: `POST /api/signals/import` con `Authorization: Bearer $AIRADAR_API_TOKEN`
 
 Estado actual: la migracion inicial ya fue aplicada al proyecto Supabase de desarrollo `AIradar` (`xgprxcxwfvgagfcurumj`). Configurar secretos locales o de despliegue sigue requiriendo aprobacion explicita. Mientras la API no tenga variables de entorno, `data/daily/` sigue siendo la fuente local disponible.
+
+Para desarrollo local, `npm run dev` carga `.env` desde la raiz del repositorio sin sobrescribir variables ya exportadas en el shell. Si `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` estan disponibles, `/api/signals` lee Supabase; si faltan, usa fixtures locales y reporta el origen de datos en la interfaz.
 
 ## Stack Objetivo
 
