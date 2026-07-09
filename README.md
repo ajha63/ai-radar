@@ -130,6 +130,8 @@ Para desarrollo local, `npm run dev` carga `.env` desde la raiz del repositorio 
 
 AI Radar incluye un pipeline versionado en `.github/workflows/notify-published-change.yml` para preparar un correo cuando se publica un cambio en GitHub o cuando GitHub recibe un `deployment_status` exitoso asociado a Vercel.
 
+Los workflows usan majors actuales de GitHub Actions para mantener actualizaciones de seguridad sin fijar SHAs por ahora. Si se cambia a SHAs fijos o a otra politica de versionado, actualiza todos los workflows en la misma actividad para mantener consistencia.
+
 Por seguridad, el comportamiento predeterminado es `dry-run`: el workflow compone el correo y lo imprime en la salida del job, pero no lo envia. El destinatario configurado por defecto es `hernandez.alvaro@gmail.com`.
 
 Comando local para revisar el correo que se generaria:
