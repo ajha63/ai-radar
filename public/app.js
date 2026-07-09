@@ -48,14 +48,16 @@ const statusLabels = {
 };
 
 const sourceIconPaths = {
-  "arxiv.org": "/static/browse/0.3.4/images/icons/favicon-32x32.png",
-  "anthropic.com": "/images/icons/favicon-32x32.png",
-  "blog.google": "/favicon.ico",
-  "digital-strategy.ec.europa.eu": "/themes/custom/ewcms_ds/favicon.ico",
-  "openai.com": "/favicon.ico",
-  "www.anthropic.com": "/images/icons/favicon-32x32.png",
-  "www.ftc.gov": "/themes/custom/ftc_uswds/favicon.ico",
-  "www.theguardian.com": "https://assets.guim.co.uk/static/frontend/icons/homescreen/apple-touch-icon.svg",
+  "arxiv.org": "arxiv.org",
+  "anthropic.com": "anthropic.com",
+  "blog.google": "google.com",
+  "deepmind.google": "deepmind.google",
+  "digital-strategy.ec.europa.eu": "digital-strategy.ec.europa.eu",
+  "mistral.ai": "mistral.ai",
+  "openai.com": "openai.com",
+  "www.anthropic.com": "anthropic.com",
+  "www.ftc.gov": "ftc.gov",
+  "www.theguardian.com": "theguardian.com",
 };
 
 const els = {
@@ -619,8 +621,11 @@ function renderSourceLogo(source) {
 function sourceIconUrl(sourceUrl) {
   try {
     const url = new URL(sourceUrl);
-    const path = sourceIconPaths[url.hostname] ?? "/favicon.ico";
-    return path.startsWith("https://") ? path : `${url.origin}${path}`;
+    const domain = sourceIconPaths[url.hostname] ?? url.hostname.replace(/^www\./, "");
+    const faviconUrl = new URL("https://www.google.com/s2/favicons");
+    faviconUrl.searchParams.set("domain", domain);
+    faviconUrl.searchParams.set("sz", "64");
+    return faviconUrl.toString();
   } catch {
     return "";
   }
