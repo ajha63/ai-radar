@@ -64,3 +64,14 @@ Los pull requests deben explicar el cambio, listar la validación realizada y me
 Antes de implementar, distingue la visión del producto del estado actual del repositorio. No inventes archivos, comandos, integraciones ni servicios desplegados. Prefiere comportamiento local incremental con fixtures antes de APIs externas, bases de datos o automatización.
 
 Cuando agregues o modifiques una funcionalidad de AI Radar, considera activar la skill `airadar-figma-pipeline` para mantener actualizado el mapa visual del proyecto en Figma. La skill debe preparar primero una propuesta gráfica basada solo en funcionalidad real del repositorio y debe pedir autorización explícita al usuario desarrollador antes de crear, editar, publicar o actualizar cualquier contenido en Figma.
+
+## Branch Principal y CI
+
+El branch principal protegido actual de este repositorio es `main`. Los workflows de GitHub Actions que protegen Pull Requests deben apuntar a `main` mientras `origin/HEAD` y `ai-radar/HEAD` resuelvan a esa rama.
+
+Si el branch principal cambia, actualiza en la misma actividad:
+
+- `origin/HEAD` o el remoto equivalente usado por el equipo.
+- Los filtros `branches` de `.github/workflows/*.yml`.
+- Las reglas de protección en GitHub.
+- Esta documentación y `README.md`.
