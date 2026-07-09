@@ -5,6 +5,7 @@ dist/
 coverage/
 .env
 .env.*
+!.env.example
 .airadar/
 data/searches/
 data/reports/
@@ -19,3 +20,4 @@ recordings/
 *.key
 __pycache__/
 *.pyc
+.vercel

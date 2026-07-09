@@ -1,6 +1,6 @@
 {
   "contractVersion": "1.0.0",
-  "generatedAt": "2026-07-05T12:32:40-06:00",
+  "generatedAt": "2026-07-08T07:10:00-06:00",
   "sourceOfTruth": {
     "type": "notion",
     "pageTitle": "AI Radar Source Admin",
@@ -9,7 +9,7 @@
     "databaseUrl": "https://app.notion.com/p/c4f2c9c7d5ed49c8b76d030844cf35b4",
     "dataSourceId": "477924ac-461e-4f13-9040-a421733106f6",
     "dataSourceUrl": "collection://477924ac-461e-4f13-9040-a421733106f6",
-    "lastSyncedAt": "2026-07-05T12:32:40-06:00"
+    "lastSyncedAt": "2026-07-08T07:10:00-06:00"
   },
   "fallback": {
     "onNotionUnavailable": {
@@ -61,6 +61,16 @@
           "notes": "Fuente primaria para Gemini, Gemma, ciencia, robotica, evals y seguridad de Google DeepMind."
         },
         {
+          "name": "Microsoft Source: AI",
+          "category": "Official",
+          "status": "Active",
+          "url": "https://news.microsoft.com/source/topics/ai/",
+          "frequency": "Weekly",
+          "priority": "Medium",
+          "lastReviewed": "2026-07-05",
+          "notes": "Fuente oficial para enterprise AI, seguridad, productividad, Copilot y adopcion corporativa de Microsoft."
+        },
+        {
           "name": "Mistral AI News",
           "category": "Official",
           "status": "Active",
@@ -71,6 +81,16 @@
           "notes": "Fuente primaria para modelos abiertos y comerciales, agentes, research y despliegues europeos de Mistral."
         },
         {
+          "name": "NVIDIA AI Blog",
+          "category": "Official",
+          "status": "Active",
+          "url": "https://blogs.nvidia.com/blog/category/deep-learning/",
+          "frequency": "Daily",
+          "priority": "Medium",
+          "lastReviewed": "2026-07-08",
+          "notes": "Fuente oficial para anuncios de IA aplicada, infraestructura acelerada y casos de uso NVIDIA; validar claims contra posts primarios."
+        },
+        {
           "name": "OpenAI News",
           "category": "Official",
           "status": "Active",
@@ -79,16 +99,6 @@
           "priority": "High",
           "lastReviewed": "2026-07-05",
           "notes": "Fuente oficial para lanzamientos, comunicados y cambios de producto de OpenAI."
-        },
-        {
-          "name": "Microsoft Source: AI",
-          "category": "Official",
-          "status": "Active",
-          "url": "https://news.microsoft.com/source/topics/ai/",
-          "frequency": "Weekly",
-          "priority": "Medium",
-          "lastReviewed": "2026-07-05",
-          "notes": "Fuente oficial para enterprise AI, seguridad, productividad, Copilot y adopcion corporativa de Microsoft."
         }
       ]
     },

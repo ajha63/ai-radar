@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Radar</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23020811'/%3E%3Cpath d='M32 10a22 22 0 1 0 22 22h-6a16 16 0 1 1-16-16v-6Z' fill='%2300c8f5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2300c8f5'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <a class="brand" href="/" aria-label="AI Radar inicio">
+          <span class="brand-mark" aria-hidden="true">◎</span>
+          <span>AI Radar</span>
+        </a>
+
+        <nav class="nav-list" aria-label="Secciones">
+          <a class="nav-item active" href="#ranking" aria-current="page"><span aria-hidden="true">◎</span>Radar</a>
+          <a class="nav-item" href="#signals"><span aria-hidden="true">◌</span>Señales</a>
+          <a class="nav-item" href="#sources"><span aria-hidden="true">▣</span>Fuentes</a>
+          <a class="nav-item" href="#collections"><span aria-hidden="true">▤</span>Colecciones</a>
+          <a class="nav-item" href="#alerts"><span aria-hidden="true">◇</span>Alertas</a>
+          <a class="nav-item" href="#reports"><span aria-hidden="true">▥</span>Informes</a>
+          <a class="nav-item" href="#panels"><span aria-hidden="true">▦</span>Paneles</a>
+          <a class="nav-item" href="#audit"><span aria-hidden="true">⌁</span>Auditoría</a>
+        </nav>
+
+        <div class="environment">
+          <label for="environment">Entorno</label>
+          <select id="environment">
+            <option>Producción</option>
+            <option>Fixture local</option>
+          </select>
+        </div>
+
+        <button class="compact-button" type="button" aria-label="Contraer navegación">‹ Contraer</button>
+      </aside>
+
+      <div class="main-frame">
+        <header class="topbar">
+          <section class="metrics" aria-label="Resumen del radar">
+            <article>
+              <span>Señales (24h)</span>
+              <strong id="metric-total">0</strong>
+              <small id="metric-total-change">+0%</small>
+            </article>
+            <article>
+              <span>Nuevas</span>
+              <strong id="metric-new">0</strong>
+              <small class="accent-blue">●</small>
+            </article>
+            <article>
+              <span>Alta prioridad</span>
+              <strong id="metric-priority">0</strong>
+              <small class="accent-red">● ●</small>
+            </article>
+            <article>
+              <span>Cobertura fuentes</span>
+              <strong id="metric-coverage">0%</strong>
+              <small id="metric-source-delta">+0pp</small>
+            </article>
+            <article>
+              <span>Última actualización</span>
+              <strong id="metric-updated">--:--</strong>
+              <small>Hoy</small>
+            </article>
+          </section>
+
+          <section class="top-actions" aria-label="Acciones globales">
+            <div class="mode-toggle" role="group" aria-label="Modo de trabajo">
+              <button class="mode-button active" type="button" data-mode="reader" aria-pressed="true">Modo lector</button>
+              <button class="mode-button" type="button" data-mode="operator" aria-pressed="false">Modo operador</button>
+            </div>
+            <button class="icon-button" type="button" aria-label="Notificaciones">⌂<span class="badge">6</span></button>
+            <button class="icon-button" type="button" aria-label="Ayuda">?</button>
+            <button id="open-filters" class="filter-button" type="button" aria-expanded="false" aria-controls="global-filters">Filtros globales</button>
+          </section>
+        </header>
+
+        <main id="main-content" class="workspace">
+          <section class="panel ranking-panel" id="ranking" aria-labelledby="ranking-title">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Ranking de señales</p>
+                <h1 id="ranking-title">Priorización operativa</h1>
+              </div>
+              <div class="toolbar">
+                <label class="visually-hidden" for="category-filter">Filtrar por categoría</label>
+                <select id="category-filter">
+                  <option value="all">Todas las categorías</option>
+                </select>
+                <label class="visually-hidden" for="range-filter">Rango</label>
+                <select id="range-filter">
+                  <option>24h</option>
+                  <option>7d</option>
+                  <option>30d</option>
+                </select>
+                <button class="secondary-button" type="button">Configurar columnas</button>
+              </div>
+            </div>
+
+            <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+            <div class="signal-table-wrap" id="signals">
+              <table class="signal-table">
+                <caption>Señales de IA ordenadas por prioridad</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Señal</th>
+                    <th scope="col">Puntuación</th>
+                    <th scope="col">Impacto</th>
+                    <th scope="col">Confianza</th>
+                    <th scope="col">Recencia</th>
+                    <th scope="col">Trazabilidad</th>
+                  </tr>
+                </thead>
+                <tbody id="signals-body"></tbody>
+              </table>
+            </div>
+
+            <div id="empty-state" class="empty-state" hidden>
+              <strong>No hay señales para este filtro</strong>
+              <span>Cambia la categoría o el rango para volver a ver resultados.</span>
+            </div>
+
+            <div class="table-footer">
+              <span id="result-count">Mostrando 0 señales</span>
+              <div class="table-controls">
+                <label class="page-size-control" for="page-size">
+                  <span>Por página</span>
+                  <select id="page-size">
+                    <option value="2">2</option>
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                    <option value="24">24</option>
+                  </select>
+                </label>
+                <nav class="pagination" aria-label="Paginación" hidden></nav>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel detail-panel secondary-panel" aria-labelledby="detail-title" hidden>
+            <div class="secondary-header">
+              <div class="tabs" role="tablist" aria-label="Detalle de señal">
+                <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="evidence">Evidencias</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-tab="sources">Fuentes</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-tab="details">Detalles</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-tab="timeline">Línea de tiempo</button>
+              </div>
+              <button id="close-detail" class="secondary-button" type="button">Cerrar detalle</button>
+            </div>
+            <article id="detail-content" class="detail-content" tabindex="-1">
+            </article>
+          </section>
+
+          <section class="panel operator-panel secondary-panel" aria-labelledby="operator-title" hidden>
+            <div class="operator-header">
+              <h2 id="operator-title">Modo operador</h2>
+              <div class="operator-tabs" role="tablist" aria-label="Colas operativas">
+                <button class="active" type="button">Cola de triage</button>
+                <button type="button">Deduplicación</button>
+                <button type="button">Validación de evidencias</button>
+                <button type="button">Auditoría de fuentes</button>
+                <button type="button">Ajustes de ranking</button>
+              </div>
+              <button class="secondary-button dark" type="button">Añadir señal manual</button>
+            </div>
+
+            <div class="queue-wrap">
+              <table class="queue-table">
+                <caption>Cola de revisión operativa</caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><input type="checkbox" aria-label="Seleccionar todas"></th>
+                    <th scope="col">Señal</th>
+                    <th scope="col">Actual</th>
+                    <th scope="col">Sugerida</th>
+                    <th scope="col">Delta</th>
+                    <th scope="col">Impacto</th>
+                    <th scope="col">Confianza</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-body"></tbody>
+              </table>
+            </div>
+
+            <div class="operator-footer">
+              <button class="secondary-button dark" type="button">Acciones por lote</button>
+              <div class="queue-summary" id="queue-summary" aria-label="Resumen de cola"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <aside id="global-filters" class="filter-drawer" aria-labelledby="global-filters-title" hidden>
+      <div class="filter-backdrop" data-close-filters></div>
+      <form class="filter-panel">
+        <div class="filter-panel-header">
+          <div>
+            <p class="eyebrow">Filtros globales</p>
+            <h2 id="global-filters-title">Ajustar ranking</h2>
+          </div>
+          <button class="icon-button light" type="button" aria-label="Cerrar filtros" data-close-filters>×</button>
+        </div>
+
+        <fieldset>
+          <legend>Impacto</legend>
+          <label><input type="checkbox" name="impact" value="critical"> Crítico</label>
+          <label><input type="checkbox" name="impact" value="high"> Alto</label>
+          <label><input type="checkbox" name="impact" value="medium"> Medio</label>
+          <label><input type="checkbox" name="impact" value="low"> Bajo</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Estado</legend>
+          <label><input type="checkbox" name="status" value="act"> Alta prioridad</label>
+          <label><input type="checkbox" name="status" value="validate"> En revisión</label>
+          <label><input type="checkbox" name="status" value="tracking"> Nueva</label>
+          <label><input type="checkbox" name="status" value="new"> Nueva sin revisar</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Confianza</legend>
+          <label><input type="radio" name="confidence" value="all" checked> Todas</label>
+          <label><input type="radio" name="confidence" value="high"> Alta</label>
+          <label><input type="radio" name="confidence" value="medium"> Media</label>
+          <label><input type="radio" name="confidence" value="low"> Baja</label>
+        </fieldset>
+
+        <label class="field-row">
+          <span>Fuente</span>
+          <select id="source-type-filter">
+            <option value="all">Todas las fuentes</option>
+            <option value="primary">Primarias</option>
+            <option value="media">Medios</option>
+            <option value="analyst">Analistas</option>
+            <option value="social">Sociales</option>
+          </select>
+        </label>
+
+        <div class="filter-actions">
+          <button id="clear-filters" class="secondary-button" type="button">Limpiar</button>
+          <button class="secondary-button apply" type="submit">Aplicar filtros</button>
+        </div>
+      </form>
+    </aside>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

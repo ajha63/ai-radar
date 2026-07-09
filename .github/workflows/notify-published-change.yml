@@ -1,0 +1,67 @@
+name: Notify published change
+
+on:
+  push:
+    branches:
+      - main
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: "Send through Gmail API instead of dry-run"
+        required: false
+        default: "false"
+
+jobs:
+  notify:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    env:
+      NOTIFICATION_EMAIL_TO: hernandez.alvaro@gmail.com
+      GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+      GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+      GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+      GMAIL_FROM: ${{ secrets.GMAIL_FROM }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_PROJECT_NAME: ${{ vars.VERCEL_PROJECT_NAME }}
+      VERCEL_DEPLOYMENT_URL: ${{ github.event.deployment_status.target_url }}
+      VERCEL_DEPLOYMENT_STATE: ${{ github.event.deployment_status.state }}
+      CHANGE_VERCEL_ENVIRONMENT: ${{ github.event.deployment.environment }}
+      CHANGE_KIND: ${{ github.event_name == 'deployment_status' && 'vercel' || 'repository' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Collect changed files
+        run: |
+          if git rev-parse HEAD^ >/dev/null 2>&1; then
+            git diff --name-only HEAD^ HEAD > changed-files.txt
+          else
+            git diff-tree --no-commit-id --name-only -r HEAD > changed-files.txt
+          fi
+          {
+            echo "CHANGE_CHANGED_FILES<<EOF"
+            cat changed-files.txt
+            echo "EOF"
+          } >> "$GITHUB_ENV"
+
+      - name: Collect commit message
+        run: echo "CHANGE_COMMIT_MESSAGE=$(git log -1 --pretty=%s)" >> "$GITHUB_ENV"
+
+      - name: Test notification composer
+        run: npm run test:node
+
+      - name: Build notification dry-run
+        if: vars.SEND_CHANGE_EMAIL != 'true' && github.event.inputs.send_email != 'true'
+        run: npm run notify:change
+
+      - name: Send notification email
+        if: vars.SEND_CHANGE_EMAIL == 'true' || github.event.inputs.send_email == 'true'
+        run: node scripts/send_change_notification.mjs --send

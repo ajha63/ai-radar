@@ -1,0 +1,145 @@
+{
+  "contractVersion": "1.0.0",
+  "queryDate": "2026-07-06",
+  "generatedAt": "2026-07-06T09:30:12-06:00",
+  "topic": "Nuevas senales de IA revisadas el 2026-07-06 desde fuentes oficiales y repositorios tecnicos",
+  "query": "Buscar nuevas noticias de IA del dia de hoy en fuentes oficiales y repositorios tecnicos. Notion AI Radar Sources respondio rate limit 429; se uso data/sources/ai-radar-sources.cache.json como fallback y se validaron fuentes primarias.",
+  "locale": "es-MX",
+  "signals": [
+    {
+      "id": "anthropic-fable-cyber-jailbreak-framework",
+      "title": "Anthropic propone escala CJS para severidad de jailbreaks ciberneticos",
+      "summary": "Anthropic publico detalles de los clasificadores de ciberseguridad de Claude Fable 5 y un borrador de Cyber Jailbreak Severity para clasificar jailbreaks segun ganancia de capacidad, amplitud, facilidad de weaponization y discoverability.",
+      "source": {
+        "name": "Anthropic",
+        "url": "https://www.anthropic.com/news/fable-safeguards-jailbreak-framework",
+        "type": "primary",
+        "publishedAt": "2026-07-02"
+      },
+      "evidence": {
+        "claim": "Anthropic describe cuatro categorias de uso cibernetico para sus clasificadores y propone una escala CJS-0 a CJS-4 para medir severidad de jailbreaks.",
+        "confidence": "high",
+        "checkedAt": "2026-07-06T09:30:12-06:00",
+        "notes": "Fuente primaria; la propuesta esta en borrador y Anthropic pide feedback publico y reportes via HackerOne."
+      },
+      "impact": {
+        "level": "critical",
+        "area": "seguridad de modelos, jailbreaks y gobernanza cyber",
+        "why": "La escala puede convertirse en vocabulario comun entre labs, gobiernos y security researchers para decidir despliegues, bloqueos y disclosure de fallas en modelos frontier."
+      },
+      "action": {
+        "recommendation": "Mapear evaluaciones internas de jailbreak y red teaming contra CJS; revisar si los flujos MCP o agentes propios necesitan severidad equivalente para reportes.",
+        "nextReviewDate": "2026-07-13"
+      },
+      "status": "act"
+    },
+    {
+      "id": "mistral-leanstral-15-proof-engineering",
+      "title": "Mistral lanza Leanstral 1.5 para proof engineering abierto en Lean 4",
+      "summary": "Mistral presento Leanstral 1.5, un modelo Apache-2.0 de 119B parametros totales y 6B activos para formal verification y tareas de prueba interactiva en Lean 4, disponible en Hugging Face y como endpoint gratuito.",
+      "source": {
+        "name": "Mistral AI",
+        "url": "https://mistral.ai/news/leanstral-1-5/",
+        "type": "primary",
+        "publishedAt": "2026-07-02"
+      },
+      "evidence": {
+        "claim": "Mistral afirma que Leanstral 1.5 esta open sourced, tiene licencia Apache-2.0, soporta workflows de agente con filesystem y Lean language server, y esta disponible via Hugging Face y API.",
+        "confidence": "high",
+        "checkedAt": "2026-07-06T09:30:12-06:00",
+        "notes": "Fuente primaria; relevante para equipos que exploran verificacion formal asistida por agentes."
+      },
+      "impact": {
+        "level": "high",
+        "area": "formal methods, coding agents y modelos abiertos",
+        "why": "Acerca pruebas formales y verificacion a flujos agenticos reproducibles, con licencia permisiva y tooling concreto para Lean 4."
+      },
+      "action": {
+        "recommendation": "Probar Leanstral 1.5 en un repositorio pequeno de Lean; medir tasa de compilacion, necesidad de contexto y costo frente a asistentes generales.",
+        "nextReviewDate": "2026-07-13"
+      },
+      "status": "validate"
+    },
+    {
+      "id": "openai-genebench-pro-biology-benchmark",
+      "title": "OpenAI introduce GeneBench-Pro para evaluar agentes en genomica",
+      "summary": "OpenAI publico GeneBench-Pro, un benchmark de problemas sinteticos de genetica y genomica disenado para evaluar analisis cientifico end-to-end y evitar fallas comunes de benchmarks con datasets historicos ambiguos.",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/introducing-genebench-pro/",
+        "type": "primary",
+        "publishedAt": "2026-06-30"
+      },
+      "evidence": {
+        "claim": "OpenAI describe GeneBench-Pro como un benchmark construido con procesos de simulacion conocidos, revision experta, pruebas de robustez y tareas de analisis genomico de largo horizonte.",
+        "confidence": "high",
+        "checkedAt": "2026-07-06T09:30:12-06:00",
+        "notes": "Fuente primaria; la noticia no es del dia exacto, pero fue revisada hoy como senal nueva para el fixture diario."
+      },
+      "impact": {
+        "level": "high",
+        "area": "evals cientificas, agentes y biologia computacional",
+        "why": "Mueve la evaluacion de agentes cientificos hacia tareas reproducibles con estructura causal conocida, lo que puede mejorar comparaciones de modelos en biologia."
+      },
+      "action": {
+        "recommendation": "Seguir disponibilidad de casos, metodologia y resultados por modelo; evaluar si el patron sintetico aplica a benchmarks internos de investigacion.",
+        "nextReviewDate": "2026-07-13"
+      },
+      "status": "tracking"
+    },
+    {
+      "id": "google-gemini-omni-flash-api",
+      "title": "Google habilita Gemini Omni Flash y Nano Banana 2 Lite para developers",
+      "summary": "Google anuncio disponibilidad de Gemini Omni Flash en Google AI Studio, Gemini API y Gemini Enterprise Agent Platform, junto con Nano Banana 2 Lite para cadenas imagen-a-video y edicion conversacional.",
+      "source": {
+        "name": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni-flash-nano-banana-2-lite/",
+        "type": "primary",
+        "publishedAt": "2026-06-30"
+      },
+      "evidence": {
+        "claim": "Google afirma que Gemini Omni Flash esta en preview publico para video generation y conversational editing via API, con precio de 0.10 USD por segundo de video de salida y limitaciones documentadas.",
+        "confidence": "high",
+        "checkedAt": "2026-07-06T09:30:12-06:00",
+        "notes": "Fuente primaria; incluye limitaciones de duracion, audio references y procesamiento de video references."
+      },
+      "impact": {
+        "level": "medium",
+        "area": "multimodal, video generativo y developer tooling",
+        "why": "Reduce friccion para prototipos multimodales con API, pero las limitaciones actuales obligan a validar calidad, costos y restricciones antes de produccion."
+      },
+      "action": {
+        "recommendation": "Crear prueba corta con imagen de referencia, medir costo por clip y validar consistencia visual antes de integrarlo en flujos de contenido.",
+        "nextReviewDate": "2026-07-13"
+      },
+      "status": "validate"
+    },
+    {
+      "id": "google-ai-control-roadmap-agents",
+      "title": "Google DeepMind publica roadmap de control para agentes internos",
+      "summary": "Google DeepMind describio un enfoque defense-in-depth para agentes avanzados, tratando agentes internos como posibles insider threats y combinando monitoreo, supervision, permisos incrementales y respuesta sincronica para acciones de alto riesgo.",
+      "source": {
+        "name": "Google DeepMind",
+        "url": "https://deepmind.google/blog/securing-the-future-of-ai-agents/",
+        "type": "primary",
+        "publishedAt": "2026-06-18"
+      },
+      "evidence": {
+        "claim": "Google DeepMind afirma que analizo un millon de trayectorias de agentes de coding para informar monitoreo vivo y propone controles basados en cobertura, recall y time-to-response.",
+        "confidence": "high",
+        "checkedAt": "2026-07-06T09:30:12-06:00",
+        "notes": "Fuente primaria; senal relevante por seguridad operativa de agentes aunque la publicacion no sea del dia exacto."
+      },
+      "impact": {
+        "level": "high",
+        "area": "seguridad de agentes, observabilidad y controles operativos",
+        "why": "Define patrones concretos para desplegar agentes con permisos reales: supervisores, threat modeling, monitoreo de trayectorias y bloqueo en tiempo real."
+      },
+      "action": {
+        "recommendation": "Usar el roadmap como checklist para agentes internos: permisos minimos, supervision por tarea, logs de trayectoria y respuesta distinta para acciones reversibles vs irreversibles.",
+        "nextReviewDate": "2026-07-13"
+      },
+      "status": "act"
+    }
+  ]
+}

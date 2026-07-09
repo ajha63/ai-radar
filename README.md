@@ -47,7 +47,8 @@ El repositorio ya paso del estado inicial minimo a una primera capa local de dat
 - `skills/guardar-senales-airadar/SKILL.md`, skill versionable para persistir fixtures en Supabase cuando el entorno server-side este configurado.
 - `skills/airadar-news-signals/SKILL.md`, version repo de la skill de busqueda con handoff a persistencia.
 - `skills/airadar-source-discovery/SKILL.md`, skill versionable para descubrir fuentes editoriales, deduplicarlas contra Notion y actualizar el cache local.
-- `supabase/migrations/20260706000000_create_airadar_signal_tables.sql`, migracion inicial pendiente de aplicar contra un proyecto Supabase de desarrollo.
+- `skills/desarrollo-frontend-airadar/SKILL.md`, skill versionable para construir y verificar frontend con datos declarados, estados, responsividad, accesibilidad, consola limpia y capturas.
+- `supabase/migrations/20260706000000_create_airadar_signal_tables.sql`, migracion inicial ya aplicada al proyecto Supabase de desarrollo documentado en la seccion Persistencia Supabase.
 - `api/signals.js` y `api/signals/import.js`, endpoints server-side para leer e importar senales persistidas.
 - `src/server/`, modulos server-side sin dependencias externas para mapear fixtures y hablar con Supabase REST.
 - `data/sources/ai-radar-sources.cache.json`, cache local de fuentes activas agrupadas por subagente.
@@ -74,10 +75,12 @@ Cada senal debe incluir fuente, evidencia, impacto, accion recomendada y estado.
 
 ## Comandos Disponibles
 
-No existe todavia servidor local de desarrollo, build frontend ni CLI `airadar`. Si existe `package.json` para pruebas Node.js y validacion combinada.
+Existe un servidor local simple para el frontend y las funciones de lectura. Todavia no existe build frontend ni CLI `airadar`. `package.json` contiene pruebas Node.js y validacion combinada.
 
 Comandos disponibles hoy:
 
+- `npm run dev`
+- `npm run notify:change`
 - `python3 scripts/query_signals.py --day 2026-06-28 -n 3 --order impact`
 - `python3 scripts/query_signals.py --order status --limit 5`
 - `python3 scripts/query_signals.py --day 2026-07-04 -n 2 --order title --direction asc`
@@ -86,9 +89,29 @@ Comandos disponibles hoy:
 - `npm test`
 - `npm run test:node`
 - `npm run test:python`
+- `npm run sync:source-cache -- --name "NVIDIA AI Blog" --url "https://blogs.nvidia.com/blog/category/deep-learning/" --category "Official" --frequency "Daily" --priority "Medium" --last-reviewed "2026-07-08" --notes "Fuente oficial para anuncios de IA aplicada, infraestructura acelerada y casos de uso NVIDIA."`
 - `node scripts/import_signals_to_supabase.mjs data/daily/2026-07-05.json`
+- `node scripts/send_change_notification.mjs --send`
 
 Cuando se agreguen nuevos comandos de desarrollo, build, test o automatizacion, documentarlos aqui antes de asumir que existen.
+
+## Publicacion en Vercel
+
+AI Radar se publica como proyecto sin framework:
+
+- Framework preset: `Other`.
+- Build command: vacio.
+- Output directory: `public`.
+- Functions: `api/**/*.js`.
+
+El deploy puede leer Supabase si las variables server-side estan configuradas. Si faltan `SUPABASE_URL` o `SUPABASE_SERVICE_ROLE_KEY`, `GET /api/signals` usa los fixtures versionados de `data/daily/` como respaldo de demostracion. `vercel.json` incluye esos fixtures en el paquete de funciones.
+
+Variables para Vercel:
+
+- `SUPABASE_URL`: URL del proyecto Supabase.
+- `SUPABASE_SERVICE_ROLE_KEY`: secreto server-side; nunca debe exponerse en frontend.
+- `AIRADAR_API_TOKEN`: requerido solo para `POST /api/signals/import`.
+- `SUPABASE_ANON_KEY`: reservado para frontend futuro; no usado actualmente.
 
 ## Persistencia Supabase
 
@@ -100,6 +123,39 @@ La persistencia remota es server-side y esta documentada en `docs/persistencia-s
 - API importacion: `POST /api/signals/import` con `Authorization: Bearer $AIRADAR_API_TOKEN`
 
 Estado actual: la migracion inicial ya fue aplicada al proyecto Supabase de desarrollo `AIradar` (`xgprxcxwfvgagfcurumj`). Configurar secretos locales o de despliegue sigue requiriendo aprobacion explicita. Mientras la API no tenga variables de entorno, `data/daily/` sigue siendo la fuente local disponible.
+
+Para desarrollo local, `npm run dev` carga `.env` desde la raiz del repositorio sin sobrescribir variables ya exportadas en el shell. Si `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` estan disponibles, `/api/signals` lee Supabase; si faltan, usa fixtures locales y reporta el origen de datos en la interfaz.
+
+## Notificaciones de Publicacion
+
+AI Radar incluye un pipeline versionado en `.github/workflows/notify-published-change.yml` para preparar un correo cuando se publica un cambio en GitHub o cuando GitHub recibe un `deployment_status` exitoso asociado a Vercel.
+
+Los workflows usan majors actuales de GitHub Actions para mantener actualizaciones de seguridad sin fijar SHAs por ahora. Si se cambia a SHAs fijos o a otra politica de versionado, actualiza todos los workflows en la misma actividad para mantener consistencia.
+
+Por seguridad, el comportamiento predeterminado es `dry-run`: el workflow compone el correo y lo imprime en la salida del job, pero no lo envia. El destinatario configurado por defecto es `hernandez.alvaro@gmail.com`.
+
+Comando local para revisar el correo que se generaria:
+
+- `npm run notify:change`
+
+El envio real por Gmail API queda detras de variables de entorno seguras y requiere ejecutar:
+
+- `node scripts/send_change_notification.mjs --send`
+
+Secretos requeridos para envio real desde GitHub Actions:
+
+- `GMAIL_CLIENT_ID`
+- `GMAIL_CLIENT_SECRET`
+- `GMAIL_REFRESH_TOKEN`
+- `GMAIL_FROM`
+
+Variables opcionales para enriquecer datos de Vercel:
+
+- `VERCEL_PROJECT_ID`
+- `VERCEL_PROJECT_NAME`
+- `SEND_CHANGE_EMAIL=true`, como variable del repositorio, activa el envio automatico. Tambien puede activarse manualmente con el input `send_email=true` en `workflow_dispatch`.
+
+El correo incluye repositorio, rama, autor, commit, archivos cambiados, enlace del workflow y, cuando exista, URL, ambiente y estado del deployment de Vercel.
 
 ## Stack Objetivo
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Radar Figma Pipeline"
+  short_description: "Mantiene mapas visuales de AI Radar en Figma"
+  default_prompt: "Use $airadar-figma-pipeline to update AI Radar's visual Figma map after a new feature, asking for developer approval before publishing."
