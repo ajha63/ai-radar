@@ -2,37 +2,37 @@
 
 ## Estructura del Proyecto y Organización de Módulos
 
-Este repositorio es el starter de **AI Radar**, un proyecto de curso para construir un dashboard de señales de IA preparado para trabajar con agentes. El repositorio actual ya contiene una primera capa local para datos de señales:
+Este repositorio es **AI Radar**, un proyecto de curso para construir un dashboard de señales de IA preparado para trabajar con agentes. El repositorio actual ya contiene una capa local de datos, una interfaz frontend simple, endpoints server-side y automatización local:
 
 - `README.md`, que define la visión del producto, el stack objetivo y las reglas iniciales.
 - `.gitignore`, que contiene los archivos ignorados.
 - `AGENTS.md`, que define estas instrucciones para agentes.
 - `schemas/dailySignals.schema.json`, contrato local para fixtures diarios de señales.
-- `data/daily/2026-06-28.json`, fixture diario de ejemplo.
-- `scripts/query_signals.py`, script local para consultar fixtures diarios.
-- `tests/test_query_signals.py`, prueba local para validar el script y la convención del skill.
+- `data/daily/*.json`, fixtures diarios de ejemplo.
+- `scripts/query_signals.py` y `scripts/find_duplicate_signals.py`, scripts locales para consultar y deduplicar fixtures.
+- `src/server/`, módulos server-side para fixtures, Supabase REST, cache de fuentes y notificaciones.
+- `api/signals.js` y `api/signals/import.js`, endpoints Vercel para lectura e importación de señales.
+- `public/`, frontend HTML/CSS/JavaScript sin framework.
+- `test-node/*.test.js` y `tests/*.py`, pruebas Node.js y Python.
+- `skills/`, skills versionadas del proyecto.
 
-También pueden existir directorios locales vacíos o ignorados como `docs/` y `fixtures/`. No los trates como funcionalidad disponible hasta que tengan archivos versionados o documentación explícita.
+También pueden existir directorios locales ignorados como `fixtures/` o artefactos generados. No los trates como funcionalidad disponible hasta que tengan archivos versionados o documentación explícita.
 
-Todavía no existen código fuente de aplicación, tests, frontend ni assets versionados. Cuando empiece la implementación, prefiere una estructura simple: `src/` para módulos JavaScript reutilizables, `tests/` para archivos de `node:test`, `fixtures/` para datos locales de ejemplo y `public/` o `assets/` para archivos del frontend.
+Cuando agregues implementación nueva, conserva la estructura simple existente: `src/` para módulos JavaScript reutilizables, `test-node/` para `node:test`, `tests/` para pruebas Python, `data/` para fixtures versionados y `public/` para el frontend.
 
 ## Comandos de Build, Test y Desarrollo
 
-Todavía no existen comandos de build, test o desarrollo. No asumas que `npm test`, `npm run dev` o la CLI `airadar` están disponibles hasta que los archivos necesarios estén versionados.
+El repositorio ya incluye comandos de desarrollo y pruebas en `package.json`. No asumas que existe una CLI `airadar` hasta que esté implementada y documentada.
 
-Comando disponible hoy para consultar datos locales:
+Comandos disponibles hoy:
 
+- `npm run dev`
+- `npm test`
+- `npm run test:node`
+- `npm run test:python`
 - `python3 scripts/query_signals.py --day 2026-06-28 -n 3 --order impact`
-
-Comando disponible hoy para validar el script y la convención local del skill:
-
+- `python3 scripts/find_duplicate_signals.py --threshold 0.72`
 - `python3 -m unittest discover -s tests`
-
-Comandos futuros esperados:
-
-- `node --test` para ejecutar tests de dominio cuando existan archivos de prueba.
-- `npm run dev` para levantar un frontend o servidor API local cuando exista `package.json`.
-- `airadar <comando>` para automatización del proyecto cuando la CLI esté implementada.
 
 Documenta cada comando nuevo en `README.md` cuando se introduzca.
 
