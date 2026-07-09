@@ -48,7 +48,7 @@ El repositorio ya paso del estado inicial minimo a una primera capa local de dat
 - `skills/airadar-news-signals/SKILL.md`, version repo de la skill de busqueda con handoff a persistencia.
 - `skills/airadar-source-discovery/SKILL.md`, skill versionable para descubrir fuentes editoriales, deduplicarlas contra Notion y actualizar el cache local.
 - `skills/desarrollo-frontend-airadar/SKILL.md`, skill versionable para construir y verificar frontend con datos declarados, estados, responsividad, accesibilidad, consola limpia y capturas.
-- `supabase/migrations/20260706000000_create_airadar_signal_tables.sql`, migracion inicial pendiente de aplicar contra un proyecto Supabase de desarrollo.
+- `supabase/migrations/20260706000000_create_airadar_signal_tables.sql`, migracion inicial ya aplicada al proyecto Supabase de desarrollo documentado en la seccion Persistencia Supabase.
 - `api/signals.js` y `api/signals/import.js`, endpoints server-side para leer e importar senales persistidas.
 - `src/server/`, modulos server-side sin dependencias externas para mapear fixtures y hablar con Supabase REST.
 - `data/sources/ai-radar-sources.cache.json`, cache local de fuentes activas agrupadas por subagente.
