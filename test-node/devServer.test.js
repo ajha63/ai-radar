@@ -30,11 +30,30 @@ test("dev server returns a domain error when a requested fixture is missing", as
   }
 });
 
+test("dev server startup failure includes stderr in diagnostics", async () => {
+  const server = spawn(process.execPath, [
+    "-e",
+    "process.stderr.write('startup failed on stderr\\n'); process.exit(1);",
+  ], {
+    cwd: process.cwd(),
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+
+  await assert.rejects(
+    () => waitForServer(server),
+    (error) => {
+      assert.match(error.message, /startup failed on stderr/);
+      return true;
+    },
+  );
+});
+
 function waitForServer(server) {
   return new Promise((resolve, reject) => {
     let output = "";
+    let stderr = "";
     const timeout = setTimeout(() => {
-      reject(new Error(`Timed out waiting for dev server. Output: ${output}`));
+      reject(new Error(formatServerOutput("Timed out waiting for dev server.", output, stderr)));
     }, 5000);
 
     server.stdout.on("data", (chunk) => {
@@ -44,6 +63,9 @@ function waitForServer(server) {
         resolve();
       }
     });
+    server.stderr.on("data", (chunk) => {
+      stderr += chunk.toString();
+    });
     server.once("error", (error) => {
       clearTimeout(timeout);
       reject(error);
@@ -51,10 +73,14 @@ function waitForServer(server) {
     server.once("exit", (code) => {
       if (!output.includes("AI Radar frontend:")) {
         clearTimeout(timeout);
-        reject(new Error(`Dev server exited before ready with code ${code}. Output: ${output}`));
+        reject(new Error(formatServerOutput(`Dev server exited before ready with code ${code}.`, output, stderr)));
       }
     });
   });
+}
+
+function formatServerOutput(message, stdout, stderr) {
+  return `${message} Stdout: ${stdout || "(empty)"} Stderr: ${stderr || "(empty)"}`;
 }
 
 function waitForExit(server) {
